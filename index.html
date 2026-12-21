@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السماني عمر | دلالة الحلفايا</title>
+<style>
+body{font-family:Arial;background:#0f0f0f;color:#fff;margin:0;padding:15px}
+body.light{background:#f4f4f4;color:#111}
+body.light .card{background:#fff}
+body.light .car,body.light details{background:#eee}
+.hero{background:linear-gradient(135deg,#7c2d12,#ff7a00);color:#fff;text-align:center;padding:35px 15px;border-radius:20px}
+.hero h1{font-size:38px;margin:5px}
+.card{background:#1e1e1e;border-radius:16px;padding:18px;margin:12px 0;line-height:1.9}
+.car{background:#2a2a2a;border-radius:14px;padding:15px;margin:10px 0}
+.btn{display:block;text-align:center;color:#fff;text-decoration:none;padding:16px;border-radius:25px;margin:10px 0;font-weight:bold;font-size:18px}
+input,select{width:100%;padding:14px;margin:6px 0;border-radius:12px;border:0;background:#2a2a2a;color:#fff;font-size:16px;box-sizing:border-box}
+body.light input,body.light select{background:#eee;color:#111}
+button{width:100%;padding:16px;border:0;border-radius:25px;background:#25D366;color:#fff;font-size:18px;font-weight:bold;margin-top:8px}
+.orange{background:#ff7a00}.blue{background:#2563eb}.red{background:#dc2626}.dark{background:#333}
+details{background:#2a2a2a;border-radius:12px;padding:14px;margin:8px 0}
+summary{font-weight:bold;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;font-size:15px;padding:12px}
+.old{text-decoration:line-through;color:#aaa}
+.big{font-size:34px;font-weight:bold;color:#ff7a00;text-align:center}
+.check{width:auto}
+.surprise{background:#fff7ed;color:#111;text-align:center;border-radius:25px;padding:20px;margin:12px 0}
+.surprise .b{display:none;background:#fff;border-radius:20px;padding:15px;line-height:2;margin-top:8px}
+#yardCars{font-size:34px;line-height:1.6;min-height:60px;word-break:break-all}
+</style>
+</head>
+<body>
+
+<button class="dark" onclick="document.body.classList.toggle('light')">🌙 / ☀️ الوضع الليلي والنهاري</button>
+
+<div class="hero">
+<div style="font-size:60px">🚗</div>
+<h1>السماني عمر</h1>
+<h2>شراء وبيع العربات</h2>
+<p>📍 دلالة الحلفايا</p>
+</div>
+
+<div class="surprise">
+<h1>🚗 عالم السماني عمر 🔥</h1>
+<p id="m" style="font-size:20px;font-weight:bold;min-height:60px">يا سماني، دي مفاجأة ليك، اختار ✨</p>
+
+<button onclick="sayS('العربية النضيفة ما بتستنى، الزبون الشاطر بيخطفها')">🧠 حكمة الدلالة</button>
+<button onclick="sayS('يا سماني، ضحكتك بتقفل البيعة قبل الكلام 💖')">🔥 كلام سمح</button>
+<button style="background:#5c3d2e" onclick="showS('garage')">🚗 جراج السماني</button>
+
+<button style="background:#e76f51" onclick="document.getElementById('mood').style.display='block'">😊 مزاجك شنو الليلة؟</button>
+<div id="mood" style="display:none;background:#fff;border-radius:20px;padding:15px;line-height:2;margin-top:8px">
+<h2>مزاجك شنو؟</h2>
+<button style="background:#6c757d" onclick="document.getElementById('moodResult').innerText='زعلان؟ بكرة بتجيك بيعة سمحة 💖';document.getElementById('m').innerText='زعلان؟ بكرة بتجيك بيعة سمحة 💖'">😢 زعلان</button>
+<button style="background:#f4a261" onclick="document.getElementById('moodResult').innerText='مبسوط؟ ضحكتك أحلى خبر في الدلالة ✨';document.getElementById('m').innerText='مبسوط؟ ضحكتك أحلى خبر في الدلالة ✨'">😊 مبسوط</button>
+<button style="background:#e63946" onclick="document.getElementById('moodResult').innerText='داير تبيع؟ الزبون جاييك في الطريق 💌';document.getElementById('m').innerText='داير تبيع؟ الزبون جاييك في الطريق 💌'">💰 داير أبيع</button>
+<h3 id="moodResult" style="color:#e76f51"></h3>
+</div>
+
+<button style="background:#457b9d" onclick="fortune()">🔑 مفتاح الحظ</button>
+<button style="background:#40916c" onclick="showS('yard')">🏁 ساحة السماني</button>
+<button style="background:#2a9d8f" onclick="showS('winter')">🌹 عربية الشتا</button>
+<button style="background:#c2185b" onclick="showS('poem');song()">✍️🎤 القصيدة والأغنية</button>
+<button style="background:#d4af37;color:#000" onclick="nowStep=0;showS('treasure')">🗺️ خريطة الكنز</button>
+<button style="background:#6a4c93" onclick="qi=0;pt=0;showS('game');nextQ()">🎮 لعبة أسئلة</button>
+<button style="background:#b5651d" onclick="showS('letter')">💌 رسالة سرية</button>
+<button style="background:#ff2e93" onclick="showS('secret')">🎁 منو العمل ليك دا؟</button>
+
+<div id="garage" class="b">
+<h2>🚗 جراج السماني</h2>
+<button style="background:#264653" onclick="carPick(0)">🚙 توسان</button>
+<button style="background:#9d4edd" onclick="carPick(1)">🚗 كورولا</button>
+<button style="background:#e63946" onclick="carPick(2)">🏎️ لاندكروزر</button>
+<p id="bk" style="font-weight:bold"></p>
+</div>
+
+<div id="yard" class="b">
+<h2>🏁 ساحة السماني</h2>
+<p id="yardCars"></p>
+<button style="background:#40916c" onclick="plant()">🔑 جيب عربية</button>
+</div>
+
+<div id="winter" class="b">
+<h2>🌹 عربية الشتا</h2>
+<p>في الشتا عربية، اسمها السماني<br>تجي بهدوء، وتملأ المكان<br>
+وفي الدلالة هو أجمل زول<br>كلامو سمح، وحضورو أمان<br>
+مكانو معروف في الحلفايا<br>والزبائن جايين من كل مكان</p>
+</div>
+
+<div id="poem" class="b">
+<h2>✍️ يا سماني</h2>
+<p>يَا سَمَانِي يَا نُورَ الدَّلَالَةْ<br>يَا صَاحِبَ الكَلِمَةِ وَالأَصَالَةْ<br>
+فِي حُضُورِكَ تَتِمُّ البَيْعَةُ<br>وَتَصْفَى الدُّنْيَا بِكُلِّ سُهُولَةْ</p>
+<h2>🎤 نور الحلفايا</h2>
+<p>يا نور الحلفايا يا راحة البال<br>يا فكرة جميلة فوق كل خيال<br>
+في حضرتك تتم كل الأعمال<br>وتصفى الدنيا ويطيب الحال</p>
+</div>
+
+<div id="treasure" class="b">
+<p id="hint">دوس الدلالة أول 📍</p>
+<button onclick="goStep(0)">📍 الدلالة</button>
+<button onclick="goStep(1)">☕ القهوة</button>
+<button onclick="goStep(2)">🚗 العربية</button>
+</div>
+
+<div id="game" class="b">
+<h2 id="qq">السؤال</h2>
+<button onclick="ansQ(0)" id="a0">أ</button>
+<button onclick="ansQ(1)" id="a1">ب</button>
+<button onclick="ansQ(2)" id="a2">ج</button>
+</div>
+
+<div id="letter" class="b">
+<h2>💌 إلى السماني عمر</h2>
+<p>عملت ليك الموقع ده مفاجأة، لأنك تستاهل شغلك يصل كل الناس.</p>
+<p>انزل تحت، دا موقعك الكبير كلو ليك 📱</p>
+<p><b>من زول بحبك وبحب نجاحك</b></p>
+</div>
+
+<div id="secret" class="b">
+<h2>🎉 مفاجأة 🎉</h2>
+<p>أنا <b>عبدالقادر عمر</b> 💖</p>
+<p>وعملت ليك موقع عديل يا سماني 🚗🔥</p>
+</div>
+</div>
+
+<a class="btn" style="background:#25D366" href="https://wa.me/249912834885" target="_blank">💬 واتساب: 0912834885</a>
+<a class="btn" style="background:#2563eb" href="tel:+249912834885">📞 اتصال: 0912834885</a>
+<a class="btn" style="background:#dc2626" href="https://www.google.com/maps/search/?api=1&query=دلالة+الحلفايا" target="_blank">📍 الموقع في الخرائط</a>
+<button class="orange" onclick="shareSite()">📤 شارك الموقع واتساب</button>
+<button class="blue" onclick="document.getElementById('shareBox').scrollIntoView({behavior:'smooth'})">📱 باركود مشاركة الموقع</button>
+
+<div class="card">
+<h2>🤖 رد سريع</h2>
+<div class="row">
+<button class="blue" onclick="wa('السعر كم؟')">السعر كم؟</button>
+<button class="blue" onclick="wa('لسه موجودة؟')">لسه موجودة؟</button>
+<button class="blue" onclick="wa('آخر سعر؟')">آخر سعر؟</button>
+</div>
+<div class="row">
+<button class="blue" onclick="wa('ممكن صور زيادة؟')">صور زيادة</button>
+<button class="blue" onclick="wa('المعاينة متين؟')">المعاينة متين؟</button>
+<button class="blue" onclick="wa('في تقسيط؟')">في تقسيط؟</button>
+</div>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>🎥 لايف من الدلالة</h2>
+<a class="btn" style="background:#dc2626" id="liveBtn" href="#" target="_blank">🔴 افتح اللايف</a>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>📊 عدّاد الثقة</h2>
+🚗 اتباعت: <b class="big" id="sold">0</b><br>
+😊 زبائن: <b class="big" id="clients">0</b><br>
+⭐ خبرة: <b class="big" id="years">0</b>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>🏆 عربية الأسبوع</h2>
+<div style="font-size:70px">🚙</div>
+<h2 id="weekCar"></h2>
+<span class="old" id="oldPrice"></span><br>
+<b style="font-size:24px;color:#25D366" id="weekPrice"></b>
+<h3>🔥 نزل سعرها، آخر فرصة</h3>
+<div class="big" id="timer">--:--:--</div>
+<button onclick="wa('داير عربية الأسبوع: '+weekCar.textContent)">احجزها واتساب</button>
+<audio controls style="width:100%;margin-top:12px"><source src="voice.mp3"></audio>
+<p>🔊 اسمع إعلان السماني</p>
+</div>
+
+<div class="card">
+<h2>🔥 مطلوب اليوم</h2>
+<p>✅ توسان نضيفة<br>✅ كورولا حديثة<br>✅ أكسنت جاهزة</p>
+</div>
+
+<div class="card">
+<h2>🔍 ابحث عن عربية</h2>
+<input id="search" placeholder="توسان، كورولا، أكسنت..." oninput="showCars()">
+<div class="row">
+<button class="blue" onclick="budget(0,20000000)">أقل من 20 مليون</button>
+<button class="blue" onclick="budget(20000000,40000000)">20 - 40 مليون</button>
+<button class="blue" onclick="budget(40000000,999999999)">أكتر من 40</button>
+</div>
+<button class="dark" onclick="minPrice=0;maxPrice=999999999;showCars()">كل العربات</button>
+<button class="red" onclick="showFav()">❤️ المفضلة</button>
+<h2>🚗 للبيع هسي</h2>
+<div id="cars"></div>
+</div>
+
+<div class="card">
+<h2>🏆 صوّت أحسن عربية اليوم</h2>
+<div id="voteBox"></div>
+<h3 id="voteResult"></h3>
+</div>
+
+<div class="card">
+<h2>🤖 فحص البوضي بالذكاء الاصطناعي</h2>
+<p>وجّه التلفون قريب من البوضي، في ضو كويس، وصوّر</p>
+<input id="aiCar" placeholder="نوع العربية والموديل">
+<select id="aiPanel">
+<option>الكبوت</option><option>السقف</option><option>الشنطة</option>
+<option>الباب اليمين</option><option>الباب الشمال</option>
+<option>الرفرف اليمين</option><option>الرفرف الشمال</option>
+</select>
+<video id="aiCam" style="width:100%;border-radius:15px;display:none" autoplay playsinline></video>
+<canvas id="aiCanvas" style="display:none"></canvas>
+<img id="aiPhoto" style="width:100%;border-radius:15px;display:none">
+<button class="orange" onclick="startAiCam()">📷 افتح الكاميرا</button>
+<button onclick="captureAi()">🤖 صوّر وحلّل هسي</button>
+<input type="file" accept="image/*" capture="environment" onchange="loadAiPhoto(event)">
+<h3 id="aiResult"></h3>
+<button class="blue" onclick="sendAi()">أرسل نتيجة الفحص واتساب</button>
+</div>
+
+<div class="card">
+<h2>🔌 فحص كمبيوتر والمحرك شغال</h2>
+<p>✅ أكواد الأعطال<br>✅ حرارة المحرك<br>✅ RPM<br>✅ الحساسات والبخاخات<br>✅ الجربوكس<br>✅ البطارية والدينمو</p>
+<input id="scanCar" placeholder="نوع العربية والموديل">
+<input id="scanDate" type="date"><input id="scanTime" type="time">
+<select id="scanPlace">
+<option>مكان الفحص: دلالة الحلفايا</option>
+<option>مكان الفحص: تعال لي في مكاني</option>
+</select>
+<label><input type="checkbox" class="check scanCheck" value="ما في أكواد أعطال"> ما في أكواد أعطال</label><br>
+<label><input type="checkbox" class="check scanCheck" value="حرارة المحرك طبيعية"> حرارة طبيعية</label><br>
+<label><input type="checkbox" class="check scanCheck" value="RPM ثابت"> RPM ثابت</label><br>
+<label><input type="checkbox" class="check scanCheck" value="الحساسات والبخاخات تمام"> الحساسات والبخاخات تمام</label><br>
+<label><input type="checkbox" class="check scanCheck" value="الجربوكس سليم"> الجربوكس سليم</label><br>
+<label><input type="checkbox" class="check scanCheck" value="البطارية والدينمو تمام"> البطارية والدينمو تمام</label>
+<input id="scanTemp" placeholder="حرارة المحرك كم؟">
+<input id="scanRpm" placeholder="RPM كم؟">
+<input id="scanNotes" placeholder="ملاحظات الفحص">
+<button onclick="sendScan()">احجز الفحص واتساب</button>
+<button class="orange" onclick="sendReport()">أرسل نتيجة الفحص واتساب</button>
+</div>
+
+<div class="card">
+<h2>🎨 فحص طبقات البوهية بالجهاز</h2>
+<p>✅ 80 - 150 بوهية شركة<br>⚠️ 150 - 250 مرشوشة<br>❌ أكتر من 250 معجون</p>
+<input id="paintCar" placeholder="نوع العربية والموديل">
+<input id="hood" type="number" placeholder="الكبوت كم ميكرون؟">
+<input id="roof" type="number" placeholder="السقف كم ميكرون؟">
+<input id="trunk" type="number" placeholder="الشنطة كم ميكرون؟">
+<input id="doorR" type="number" placeholder="الباب اليمين كم؟">
+<input id="doorL" type="number" placeholder="الباب الشمال كم؟">
+<input id="fenderR" type="number" placeholder="الرفرف اليمين كم؟">
+<input id="fenderL" type="number" placeholder="الرفرف الشمال كم؟">
+<button class="orange" onclick="paintResult()">احسب نتيجة البوهية</button>
+<h3 id="paintVerdict"></h3>
+<button onclick="wa('🎨 حجز فحص بوهية\nالعربية: '+paintCar.value)">احجز فحص البوهية واتساب</button>
+<button class="blue" onclick="sendPaint()">أرسل نتيجة البوهية واتساب</button>
+</div>
+
+<div class="card">
+<h2>🛣️ تجربة سواقة</h2>
+<input id="driveCar" placeholder="العربية">
+<input id="driveDate" type="date"><input id="driveTime" type="time">
+<button onclick="wa('تجربة سواقة\n'+driveCar.value+'\n'+driveDate.value+' '+driveTime.value)">احجز واتساب</button>
+</div>
+
+<div class="card">
+<h2>🔧 فحص ميكانيكي</h2>
+<input id="mechCar" placeholder="العربية">
+<select id="mechType"><option>فحص كامل</option><option>مكنة وجربوكس</option><option>فحص كمبيوتر</option><option>فحص بوهية</option><option>فحص بوضي بالذكاء الاصطناعي</option></select>
+<button onclick="wa('فحص ميكانيكي\n'+mechCar.value+'\n'+mechType.value)">اطلب واتساب</button>
+</div>
+
+<div class="card">
+<h2>📄 خلّص ورقك</h2>
+<input id="paperCar" placeholder="العربية ورقم اللوحة">
+<select id="paperType"><option>نقل ملكية</option><option>تجديد ترخيص</option><option>شهادة بحث</option><option>عقد بيع</option></select>
+<button onclick="wa('ورق\n'+paperCar.value+'\n'+paperType.value)">خلّص ورقي</button>
+</div>
+
+<div class="card">
+<h2>🚚 توصيل العربية</h2>
+<input id="delCar" placeholder="العربية"><input id="delArea" placeholder="أوصّلها وين؟">
+<button onclick="wa('توصيل\n'+delCar.value+'\n'+delArea.value)">اطلب التوصيل</button>
+</div>
+
+<div class="card">
+<h2>💵 عربون وحجز</h2>
+<input id="depCar" placeholder="العربية"><input id="depAmount" placeholder="العربون كم؟">
+<button onclick="wa('عربون\n'+depCar.value+'\n'+depAmount.value+'\nرسل رقم بنكك')">احجز بالعربون</button>
+</div>
+
+<div class="card">
+<h2>⚖️ قارن عربيتين</h2>
+<select id="compare1"></select><select id="compare2"></select>
+<button class="orange" onclick="compare()">قارن</button>
+<h3 id="compareResult"></h3>
+</div>
+
+<div class="card">
+<h2>🚙 عربيتك تسوى كم؟</h2>
+<select id="valueCar">
+<option value="35000000">توسان</option><option value="45000000">كورولا</option>
+<option value="18000000">أكسنت</option><option value="80000000">لاندكروزر</option>
+</select>
+<input id="valueYear" type="number" value="2018">
+<select id="valueCond"><option value="1">نضيفة</option><option value="0.85">ملاحظات</option><option value="0.6">حادث</option></select>
+<button class="orange" onclick="valueIt()">احسب</button>
+<h3 id="valueResult"></h3>
+</div>
+
+<div class="card">
+<h2>💳 احسب القسط</h2>
+<input id="installPrice" type="number" placeholder="السعر">
+<input id="deposit" type="number" placeholder="المقدم">
+<input id="months" type="number" placeholder="الشهور">
+<button class="orange" onclick="install()">احسب القسط</button>
+<h3 id="installResult"></h3>
+</div>
+
+<div class="card">
+<h2>🎁 الإحالة</h2>
+<input id="refName" placeholder="اسم صاحبك"><input id="refPhone" placeholder="رقمو">
+<button onclick="wa('إحالة\n'+refName.value+'\n'+refPhone.value)">أرسل الإحالة</button>
+</div>
+
+<div class="card">
+<h2>📍 أقرب دلالة ليك</h2>
+<select id="area"><option>السامراب</option><option>الدروشاب</option><option>الحلفايا</option><option>بحري</option><option>أم درمان</option><option>الخرطوم</option></select>
+<button class="blue" onclick="routeResult.textContent='من '+area.value+' تعال دلالة الحلفايا'">وريني الطريق</button>
+<h3 id="routeResult"></h3>
+</div>
+
+<div class="card">
+<h2>🔔 نبهني</h2>
+<input id="wantCar" placeholder="داير ياتو عربية؟"><input id="wantPrice" placeholder="ميزانيتك">
+<button onclick="wa('نبهني: '+wantCar.value+'\n'+wantPrice.value)">نبهني واتساب</button>
+</div>
+
+<div class="card">
+<h2>📝 طلب عربية خاصة</h2>
+<input id="orderCar" placeholder="النوع"><input id="orderModel" placeholder="الموديل">
+<input id="orderColor" placeholder="اللون"><input id="orderPrice" placeholder="أعلى سعر">
+<button onclick="wa('طلب خاص\n'+orderCar.value+' '+orderModel.value+'\n'+orderColor.value+'\n'+orderPrice.value)">أرسل الطلب</button>
+</div>
+
+<div class="card">
+<h2>🔄 بدل عربيتك</h2>
+<input id="myCar" placeholder="عربيتك"><input id="newCar" placeholder="داير شنو؟">
+<input id="diff" placeholder="الفرق">
+<button onclick="wa('تبديل\n'+myCar.value+'\nداير: '+newCar.value+'\nالفرق: '+diff.value)">أرسل التبديل</button>
+</div>
+
+<div class="card">
+<h2>📅 احجز معاينة</h2>
+<input id="bookCar" placeholder="العربية">
+<input id="bookDate" type="date"><input id="bookTime" type="time">
+<button onclick="wa('معاينة\n'+bookCar.value+'\n'+bookDate.value+' '+bookTime.value)">احجز واتساب</button>
+</div>
+
+<div class="card">
+<h2>📸 قيّم عربيتك بالصور</h2>
+<input id="car" placeholder="النوع"><input id="model" placeholder="الموديل">
+<input id="price" placeholder="السعر الدايرو">
+<select id="cond"><option>نضيفة</option><option>ملاحظات</option><option>حادث</option></select>
+<button onclick="wa('تقييم\n'+car.value+' '+model.value+'\n'+price.value+'\n'+cond.value+'\nحأرسل الصور')">أرسل واتساب</button>
+</div>
+
+<div class="card">
+<h2>📞 كلمني انت</h2>
+<input id="callName" placeholder="اسمك"><input id="callPhone" placeholder="رقمك">
+<input id="callAbout" placeholder="داير شنو؟">
+<button onclick="wa('كلمني\n'+callName.value+'\n'+callPhone.value+'\n'+callAbout.value)">اتصل بي</button>
+</div>
+
+<div class="card">
+<h2>🛡️ اتأكد من الورق</h2>
+<p>✅ شهادة البحث<br>✅ الترخيص<br>✅ الشاسي<br>✅ المكنة<br>✅ ما عليها حجز<br>✅ عقد البيع</p>
+</div>
+
+<div class="card">
+<h2>🧮 حاسبة العمولة</h2>
+<input id="amount" type="number" placeholder="السعر">
+<input id="percent" type="number" value="2">
+<button class="orange" onclick="result.textContent='العمولة: '+(amount.value*percent.value/100).toLocaleString()+' جنيه'">احسب</button>
+<h3 id="result"></h3>
+</div>
+
+<div class="card" id="shareBox" style="text-align:center">
+<h2>📱 باركود مشاركة الموقع</h2>
+<p>امسح الباركود، بيفتح موقع السماني عمر طوالي</p>
+<img id="qr" width="260" style="background:#fff;padding:15px;border-radius:20px">
+<h3 id="siteLink" style="word-break:break-all"></h3>
+<input id="manualLink" placeholder="الصق رابط موقعك هنا بعد ترفعو">
+<button class="orange" onclick="makeQr(manualLink.value)">اعمل باركود للرابط دا</button>
+<button onclick="shareSite()">📤 شارك الموقع واتساب</button>
+<button class="orange" onclick="downloadQr()">⬇️ نزّل الباركود صورة</button>
+<button class="blue" onclick="copyLink()">🔗 انسخ رابط الموقع</button>
+<button class="dark" onclick="printQr()">🖨️ اطبع الباركود</button>
+</div>
+
+<div class="card">
+<h2>⭐ كلام الزبائن</h2>
+<p>⭐⭐⭐⭐⭐ بعت عربيتي في نفس اليوم</p>
+<p>⭐⭐⭐⭐⭐ صوّرت البوضي بالتلفون وعرفت إنها مرشوشة</p>
+</div>
+
+<div class="card">
+<h2>❓ أسئلة شائعة</h2>
+<details><summary>عالم السماني شنو؟</summary><p>مفاجأة من عبدالقادر عمر للسماني</p></details>
+<details><summary>باركود الموقع شنو؟</summary><p>امسحو بالكاميرا بيفتح الموقع</p></details>
+<details><summary>فحص البوضي بالتلفون كيف؟</summary><p>وجّه الكاميرا للبوضي وصوّر</p></details>
+<details><summary>فحص البوهية بالجهاز كيف؟</summary><p>80-150 شركة، أكتر من 250 معجون</p></details>
+</div>
+
+<div class="card" style="text-align:center">
+<b>السماني عمر</b><br>شراء وبيع العربات<br>📍 دلالة الحلفايا<br>💬 0912834885<br>
+<small>المفاجأة من عبدالقادر عمر 💖</small>
+</div>
+
+<script>
+function $(i){return document.getElementById(i)}
+function sayS(t){$("m").innerText=t}
+function showS(i){$(i).style.display="block"}
+
+var carsText=[
+"🚙 التوسان بتقول: يا سماني، أنا جاهزة للبيعة",
+"🚗 الكورولا بتقول: الزبون البشتريني ما بندم",
+"🏎️ اللاندكروزر بيقول: الكبير كبير، والسماني كبير الدلالة"
+];
+function carPick(n){$("bk").innerText=carsText[n];sayS("فتحت عربية سمحة يا سماني 🚗")}
+
+var fortunes=[
+"🔑 مفتاح اليوم: في زبون بفكر فيك هسي 💖",
+"🔑 مفتاح اليوم: ضحكتك حتفتح ليك بيعة سمحة ✨",
+"🔑 مفتاح اليوم: انت أجمل فصل في الدلالة 🌸",
+"🔑 مفتاح اليوم: بكرة أحلى، لأنك فيهو ☀️",
+"🔑 مفتاح اليوم: عربيتك الجاية هي الكنز 🚗"
+];
+function fortune(){sayS(fortunes[Math.floor(Math.random()*fortunes.length)])}
+
+var fl=0;
+function plant(){
+var e=["🚗","🚙","🏎️","🚕","🔑","⭐"];
+fl++;$("yardCars").innerText+=e[Math.floor(Math.random()*e.length)];
+sayS(fl>=15?"ساحتك اتملت عربات يا سماني 💖🚗":
+fl>=10?"قربت تتملي، كمل يا كبير 🏁":"عربية رقم "+fl+" ليك يا سماني 🚗");
+}
+
+function note(x){
+var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();
+o.frequency.value=x;o.connect(c.destination);o.start();o.stop(c.currentTime+.5);
+}
+function song(){
+sayS("يا نور الحلفايا يا راحة البال 🎤");
+[659,622,659,493,587,523,440].forEach(function(n,i){
+setTimeout(function(){note(n)},i*450);
+});
+}
+
+var nowStep=0;
+function goStep(n){
+if(n!=nowStep){$("hint").innerText="لا، ما هنا 😄";return}
+nowStep++;
+$("hint").innerText=nowStep==1?"صح 🔥 هسي القهوة":
+nowStep==2?"قربت ✨ هسي العربية":"🎉 لقيت الكنز، موقعك الكبير تحت 💖";
+}
+
+var qs=[
+["السماني شغال وين؟","دلالة الحلفايا","المول","الملعب",0],
+["أحلى حاجة قبل الشراء؟","الفحص","النوم","الجري",0],
+["منو عمل الموقع؟","غريب","عبدالقادر عمر","الكمبيوتر",1]
+],qi=0,pt=0;
+function nextQ(){
+if(qi>=3){$("qq").innerText="خلصت 🎉 نقاطك "+pt+" من 3";return}
+$("qq").innerText=qs[qi][0];
+$("a0").innerText=qs[qi][1];
+$("a1").innerText=qs[qi][2];
+$("a2").innerText=qs[qi][3];
+}
+function ansQ(n){if(n==qs[qi][4])pt++;qi++;nextQ()}
+
+liveBtn.href='https://www.facebook.com/';
+let myLink=location.href.split('?')[0].split('#')[0];
+function makeQr(link){
+if(!link||!link.trim().startsWith('http')){alert('الصق رابط بيبدأ بي https');return}
+myLink=link.trim();
+siteLink.textContent=myLink;
+qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=10&data='+encodeURIComponent(myLink);
+}
+if(myLink.startsWith('http')){makeQr(myLink)}
+else{
+siteLink.innerHTML='⚠️ الموقع لسه في تلفونك بس<br>ارفعو في tiiny.host والصق الرابط فوق';
+qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent('ارفع الموقع أول');
+}
+function downloadQr(){let a=document.createElement('a');a.href=qr.src;a.download='alsamani-omar-qr.png';a.target='_blank';a.click()}
+function copyLink(){navigator.clipboard.writeText(myLink);alert('اتنسخ الرابط ✅')}
+function printQr(){
+let w=window.open('');
+w.document.write('<div style="text-align:center;font-family:Arial"><h1>🚗 السماني عمر</h1><h2>شراء وبيع العربات</h2><p>📍 دلالة الحلفايا | 💬 0912834885</p><img src="'+qr.src+'" width="350"><h2>امسح الباركود وشوف العربات</h2><p>'+myLink+'</p></div>');
+w.document.close();w.print();
+}
+
+let carsForSale=[
+{name:'توسان',model:2018,price:35000000,old:40000000,place:'📍 في دلالة الحلفايا',video:''},
+{name:'كورولا',model:2020,price:45000000,old:0,place:'📍 عند صاحبها',video:''},
+{name:'أكسنت',model:2017,price:18000000,old:20000000,place:'📍 في دلالة الحلفايا',video:''}
+];
+let minPrice=0,maxPrice=999999999;
+let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+let votes=JSON.parse(localStorage.getItem('votes')||'[0,0,0]');
+let week=carsForSale[0];
+weekCar.textContent=week.name+' '+week.model;
+oldPrice.textContent=week.old?week.old.toLocaleString()+' جنيه':'';
+weekPrice.textContent=week.price.toLocaleString()+' جنيه';
+
+function count(id,end){let n=0,t=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(t)}document.getElementById(id).textContent=n+'+'},40)}
+count('sold',350);count('clients',500);count('years',10);
+setInterval(()=>{let now=new Date(),end=new Date();end.setHours(23,59,59);
+let s=Math.floor((end-now)/1000);
+timer.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+
+function budget(min,max){minPrice=min;maxPrice=max;showCars()}
+function toggleFav(i){favs=favs.includes(i)?favs.filter(x=>x!=i):[...favs,i];localStorage.setItem('favs',JSON.stringify(favs));showCars()}
+function showFav(){cars.innerHTML=favs.length?favs.map(i=>carHtml(carsForSale[i],i)).join(''):'ما عندك مفضلة لسه'}
+function carHtml(c,i){
+return '<div class="car"><b style="font-size:22px">🚙 '+c.name+' '+c.model+'</b><br>'+c.place+'<br>'+
+(c.old?'<span class="old">'+c.old.toLocaleString()+'</span> 🔥 نزل سعرها<br>':'')+
+'السعر: '+c.price.toLocaleString()+' جنيه'+
+'<button class="red" onclick="toggleFav('+i+')">'+(favs.includes(i)?'❤️ في المفضلة':'🤍 المفضلة')+'</button>'+
+'<button class="blue" onclick="aiCar.value=scanCar.value=paintCar.value=\''+c.name+' '+c.model+'\'">🤖 افحص بوضيها وكمبيوتر وبوهية</button>'+
+(c.video?'<a class="btn" style="background:#dc2626" target="_blank" href="'+c.video+'">🎥 فيديو</a>':'')+
+'<div class="row"><button class="blue" onclick="wa(\'السعر كم؟ '+c.name+'\')">السعر كم؟</button>'+
+'<button class="blue" onclick="wa(\'لسه موجودة؟ '+c.name+'\')">لسه موجودة؟</button>'+
+'<button class="blue" onclick="wa(\'آخر سعر؟ '+c.name+'\')">آخر سعر؟</button></div>'+
+'<a class="btn" style="background:#25D366" target="_blank" href="https://wa.me/249912834885?text='+encodeURIComponent('داير '+c.name+' '+c.model)+'">اسأل واتساب</a></div>';
+}
+function showCars(){
+let q=search.value.trim();
+let f=carsForSale.map((c,i)=>[c,i]).filter(x=>(x[0].name+' '+x[0].model).includes(q)&&x[0].price>=minPrice&&x[0].price<=maxPrice);
+cars.innerHTML=f.length?f.map(x=>carHtml(x[0],x[1])).join(''):'ما لقينا عربية كدا';
+}
+showCars();
+
+function showVotes(){
+voteBox.innerHTML=carsForSale.map((c,i)=>'<button class="orange" onclick="vote('+i+')">🏆 '+c.name+' ('+votes[i]+')</button>').join('');
+voteResult.textContent='المتصدرة: '+carsForSale[votes.indexOf(Math.max(...votes))].name;
+}
+function vote(i){votes[i]++;localStorage.setItem('votes',JSON.stringify(votes));showVotes()}
+showVotes();
+
+let aiStream,aiText='';
+async function startAiCam(){
+try{aiStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+aiCam.srcObject=aiStream;aiCam.style.display='block';
+}catch(e){alert('اسمح للكاميرا أول')}
+}
+function captureAi(){
+if(!aiCam.videoWidth){alert('افتح الكاميرا أول');return}
+aiCanvas.width=aiCam.videoWidth;aiCanvas.height=aiCam.videoHeight;
+aiCanvas.getContext('2d').drawImage(aiCam,0,0);
+aiPhoto.src=aiCanvas.toDataURL('image/jpeg');
+aiPhoto.style.display='block';analyzeAi();
+if(aiStream)aiStream.getTracks().forEach(t=>t.stop());
+aiCam.style.display='none';
+}
+function loadAiPhoto(e){
+let img=new Image();
+img.onload=()=>{aiCanvas.width=img.width;aiCanvas.height=img.height;
+aiCanvas.getContext('2d').drawImage(img,0,0);
+aiPhoto.src=img.src;aiPhoto.style.display='block';analyzeAi()};
+img.src=URL.createObjectURL(e.target.files[0]);
+}
+function analyzeAi(){
+let w=aiCanvas.width,h=aiCanvas.height;
+let data=aiCanvas.getContext('2d').getImageData(w*0.25,h*0.25,w*0.5,h*0.5).data;
+let bright=[],colors=[];
+for(let i=0;i<data.length;i+=40){
+bright.push((data[i]+data[i+1]+data[i+2])/3);
+colors.push([data[i],data[i+1],data[i+2]]);
+}
+let avg=bright.reduce((a,b)=>a+b,0)/bright.length;
+let variance=bright.reduce((a,b)=>a+(b-avg)*(b-avg),0)/bright.length;
+let gloss=bright.filter(x=>x>200).length/bright.length*100;
+let avgColor=[0,1,2].map(i=>colors.reduce((a,c)=>a+c[i],0)/colors.length);
+let colorDiff=colors.reduce((a,c)=>a+Math.abs(c[0]-avgColor[0])+Math.abs(c[1]-avgColor[1])+Math.abs(c[2]-avgColor[2]),0)/colors.length;
+let score=Math.min(95,Math.round(colorDiff*1.2+Math.sqrt(variance)*0.8+(gloss>25?15:0)));
+let verdict=score<35?'✅ غالباً بوهية شركة':score<65?'⚠️ احتمال مرشوشة، أكّد بالجهاز':'❌ غالباً مرشوشة أو فيها شغل';
+aiText='🤖 فحص بوضي بالذكاء الاصطناعي\nالعربية: '+aiCar.value+'\nالجزء: '+aiPanel.value+'\nاحتمال الرش: '+score+'%\n'+verdict;
+aiResult.innerHTML=aiPanel.value+'<br>احتمال الرش: <b style="font-size:30px;color:#ff7a00">'+score+'%</b><br>'+verdict+
+'<br><small>اختلاف اللون: '+Math.round(colorDiff)+' | اللمعة: '+Math.round(gloss)+'%</small>';
+}
+function sendAi(){aiText?wa(aiText):alert('صوّر وحلّل أول')}
+
+function sendScan(){wa('🔌 حجز فحص كمبيوتر والمحرك شغال\nالعربية: '+scanCar.value+'\nاليوم: '+scanDate.value+'\nالوقت: '+scanTime.value+'\n'+scanPlace.value)}
+function sendReport(){
+let checked=[...document.querySelectorAll('.scanCheck:checked')].map(x=>'✅ '+x.value).join('\n');
+wa('🔌 نتيجة فحص الكمبيوتر\nالعربية: '+scanCar.value+'\n'+checked+'\n🌡️ الحرارة: '+scanTemp.value+'\n⚙️ RPM: '+scanRpm.value+'\nملاحظات: '+scanNotes.value);
+}
+
+function paintParts(){
+return [['الكبوت',hood.value],['السقف',roof.value],['الشنطة',trunk.value],
+['الباب اليمين',doorR.value],['الباب الشمال',doorL.value],
+['الرفرف اليمين',fenderR.value],['الرفرف الشمال',fenderL.value]].filter(x=>x[1]);
+}
+function paintIcon(v){return v<=150?'✅ بوهية شركة':v<=250?'⚠️ مرشوشة':'❌ معجون'}
+function paintResult(){
+let p=paintParts();
+paintVerdict.innerHTML=p.length?p.map(x=>x[0]+': '+x[1]+' ميكرون '+paintIcon(Number(x[1]))).join('<br>'):'اكتب قراية واحدة على الأقل';
+}
+function sendPaint(){
+let text=paintParts().map(x=>x[0]+': '+x[1]+' ميكرون '+paintIcon(Number(x[1]))).join('\n');
+wa('🎨 نتيجة فحص طبقات البوهية\nالعربية: '+paintCar.value+'\n'+text);
+}
+
+compare1.innerHTML=compare2.innerHTML=carsForSale.map((c,i)=>'<option value="'+i+'">'+c.name+' '+c.model+'</option>').join('');
+compare2.selectedIndex=1;
+function compare(){let a=carsForSale[compare1.value],b=carsForSale[compare2.value];
+compareResult.innerHTML=a.name+': '+a.price.toLocaleString()+'<br>'+b.name+': '+b.price.toLocaleString()+'<br>الفرق: '+Math.abs(a.price-b.price).toLocaleString()}
+function valueIt(){let v=valueCar.value*Math.pow(0.95,Math.max(0,2018-valueYear.value))*valueCond.value;
+valueResult.textContent='تقريبياً: '+Math.round(v).toLocaleString()+' جنيه'}
+function install(){installResult.textContent=months.value?'القسط: '+Math.round((installPrice.value-deposit.value)/months.value).toLocaleString()+' جنيه':'اكتب الشهور'}
+function wa(t){window.open('https://wa.me/249912834885?text='+encodeURIComponent(t),'_blank')}
+function shareSite(){window.open('https://wa.me/?text='+encodeURIComponent('🚗 السماني عمر، دلالة الحلفايا\n'+myLink),'_blank')}
+</script><div class="surprise">
+<h1>🎮 ألعاب السماني 🔥</h1>
+<p id="gameMsg" style="font-size:20px;font-weight:bold">اختار لعبة يا سماني</p>
+
+<button style="background:#e63946" onclick="showS('wheel')">🎲 عجلة الحظ</button>
+<div id="wheel" class="b">
+<div id="wheelFace" style="font-size:70px">🎡</div>
+<button onclick="spinWheel()">لف العجلة</button>
+<h3 id="wheelResult"></h3>
+</div>
+
+<button style="background:#457b9d" onclick="showS('race')">🏎️ سباق العربات</button>
+<div id="race" class="b">
+<p style="text-align:right;font-size:34px"><span id="raceCar">🚗</span>🏁</p>
+<button onclick="raceMove()">دوس بسرعة 🏎️</button>
+<h3 id="raceResult"></h3>
+</div>
+
+<button style="background:#264653" onclick="engineSound()">🔊 صوت المحرك</button>
+
+<button style="background:#40916c" onclick="showS('park')">🅿️ تحدي البارك</button>
+<div id="park" class="b">
+<p style="font-size:34px">🅿️ <span id="parkCar">🚗</span></p>
+<div class="row">
+<button onclick="parkMove(-10)">⬅️ شمال</button>
+<button onclick="parkMove(10)">يمين ➡️</button>
+</div>
+<button onclick="parkCheck()">وقف هنا</button>
+<h3 id="parkResult"></h3>
+</div>
+
+<button style="background:#6a4c93" onclick="showS('memory');startMemory()">🧠 لعبة الذاكرة</button>
+<div id="memory" class="b">
+<div id="memoryBox" style="font-size:34px;line-height:2"></div>
+<h3 id="memoryResult"></h3>
+</div>
+
+<button style="background:#f4a261" onclick="showS('guess')">💰 خمن السعر</button>
+<div id="guess" class="b">
+<h3>🚙 توسان 2018، سعرها كم مليون؟</h3>
+<input id="guessPrice" type="number" placeholder="مثال: 35">
+<button onclick="guessCheck()">خمن</button>
+<h3 id="guessResult"></h3>
+</div>
+
+<button style="background:#c2185b" onclick="showS('sing');singSong()">🎤 غني للسماني</button>
+<div id="sing" class="b">
+<h2 id="singLine">🎤</h2>
+</div>
+
+<button style="background:#2a9d8f" onclick="showS('photoFrame')">📸 صورة مع السماني</button>
+<div id="photoFrame" class="b">
+<input type="file" accept="image/*" onchange="loadFramePhoto(event)">
+<div style="border:8px solid #ff7a00;border-radius:20px;padding:10px;background:#7c2d12;color:#fff">
+<img id="framePhoto" style="width:100%;border-radius:15px;display:none">
+<h2>🚗 السماني عمر</h2>
+<p>📍 دلالة الحلفايا | 💬 0912834885</p>
+</div>
+</div>
+
+<button style="background:#d4af37;color:#000" onclick="showS('cert')">🏆 شهادة السماني</button>
+<div id="cert" class="b">
+<div style="border:5px solid #d4af37;border-radius:20px;padding:20px">
+<h2>🏆 شهادة تقدير 🏆</h2>
+<p>تشهد دلالة الحلفايا بأن</p>
+<h1>السماني عمر</h1>
+<p>هو أحسن زول في الدلالة<br>كلمة صاح، وبيعة صاح، وضحكة سمحة</p>
+<p>من عبدالقادر عمر 💖</p>
+</div>
+<button onclick="window.print()">🖨️ اطبع الشهادة</button>
+</div>
+
+<button style="background:#ff2e93" onclick="dailyBox()">🎁 صندوق المفاجأة اليومي</button>
+<h3 id="dailyResult"></h3>
+</div>
+
+<script>
+function spinWheel(){
+wheelFace.style.transition='2s';
+wheelFace.style.transform='rotate('+(720+Math.random()*720)+'deg)';
+let prizes=['خصم عمولة 10% 🎉','خصم عمولة 20% 🔥','فحص بوهية مجاناً 🎨','فحص كمبيوتر مجاناً 🔌','قهوة على السماني ☕','حظ أوفر بكرة 😄'];
+setTimeout(()=>{
+wheelResult.innerText='كسبت: '+prizes[Math.floor(Math.random()*prizes.length)];
+},2000);
+}
+
+let racePos=0;
+function raceMove(){
+racePos+=12;
+raceCar.style.marginRight=racePos+'px';
+if(racePos>=240){
+raceResult.innerText='🏆 وصلت خط النهاية يا بطل';
+racePos=0;raceCar.style.marginRight='0px';
+}else raceResult.innerText='اجري اجري 🏎️';
+}
+
+function engineSound(){
+gameMsg.innerText='🔊 اسمع المحرك يا سماني';
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.type='sawtooth';o.connect(g);g.connect(ctx.destination);
+g.gain.value=0.08;
+o.frequency.setValueAtTime(60,ctx.currentTime);
+o.frequency.exponentialRampToValueAtTime(220,ctx.currentTime+1.2);
+o.frequency.exponentialRampToValueAtTime(80,ctx.currentTime+2);
+o.start();o.stop(ctx.currentTime+2);
+}
+
+let parkPos=80;
+parkCar.style.marginRight=parkPos+'px';
+function parkMove(n){
+parkPos+=n;
+parkCar.style.marginRight=parkPos+'px';
+}
+function parkCheck(){
+parkResult.innerText=(parkPos>=30&&parkPos<=60)?
+'🏆 وقفت صاح، انت سواق عديل':'😄 لسه ما وصلت البارك، حركها شوية';
+}
+
+let memoryCards=[],memoryOpen=[],memoryDone=0;
+function startMemory(){
+memoryCards=['🚗','🚙','🏎️','🚕','🚗','🚙','🏎️','🚕']
+.sort(()=>Math.random()-0.5);
+memoryOpen=[];memoryDone=0;
+memoryResult.innerText='طابق العربات الشبه بعض';
+memoryBox.innerHTML=memoryCards.map((c,i)=>
+'<button style="width:22%;display:inline-block" id="mem'+i+'" onclick="openMemory('+i+')">❓</button>'
+).join('');
+}
+function openMemory(i){
+let btn=document.getElementById('mem'+i);
+if(btn.innerText!='❓'||memoryOpen.length>=2)return;
+btn.innerText=memoryCards[i];
+memoryOpen.push(i);
+if(memoryOpen.length==2){
+let a=memoryOpen[0],b=memoryOpen[1];
+if(memoryCards[a]==memoryCards[b]){
+memoryDone++;memoryOpen=[];
+memoryResult.innerText=memoryDone==4?'🏆 كملتها كلها يا سماني':'✅ صاح، كمل';
+}else{
+setTimeout(()=>{
+document.getElementById('mem'+a).innerText='❓';
+document.getElementById('mem'+b).innerText='❓';
+memoryOpen=[];
+},800);
+}
+}
+}
+
+function guessCheck(){
+let g=Number(guessPrice.value);
+guessResult.innerText=!g?'اكتب السعر بالمليون':
+g==35?'🏆 صاح عديل، 35 مليون':
+g<35?'⬆️ أكتر من كدا، قربت':'⬇️ أقل من كدا، قربت';
+}
+
+function singSong(){
+let lines=[
+'🎤 يا نور الحلفايا',
+'يا راحة البال',
+'يا فكرة جميلة',
+'فوق كل خيال',
+'في حضرتك تتم',
+'كل الأعمال',
+'وتصفى الدنيا',
+'ويطيب الحال 🚗🔥'
+];
+lines.forEach((line,i)=>{
+setTimeout(()=>{singLine.innerText=line},i*900);
+});
+song();
+}
+
+function loadFramePhoto(e){
+framePhoto.src=URL.createObjectURL(e.target.files[0]);
+framePhoto.style.display='block';
+}
+
+function dailyBox(){
+let gifts=[
+'🎁 اليوم بيعتك سمحة بإذن الله',
+'🎁 في زبون حيدق ليك الليلة',
+'🎁 ضحكتك اليوم حتقفل بيعة',
+'🎁 عربية نضيفة جاياك في الطريق',
+'🎁 انت أحسن زول في الحلفايا',
+'🎁 بكرة أحلى من الليلة يا سماني',
+'🎁 مفتاح الحظ معاك اليوم 🔑'
+];
+let day=new Date().getDate();
+dailyResult.innerText=gifts[day%gifts.length];
+gameMsg.innerText=gifts[day%gifts.length];
+}
+</script>
+</body>
+</html></body><<div class="surprise">
+<h1>🔥 أفكار السماني الجديدة</h1>
+<p id="newMsg" style="font-size:20px;font-weight:bold">اختار يا سماني ✨</p>
+
+<button style="background:#e63946" onclick="voiceToWhats()">🎤 كلم السماني بصوتك</button>
+<p id="voiceText"></p>
+
+<button style="background:#264653" onclick="showS('horns')">📯 بوري العربية</button>
+<div id="horns" class="b">
+<button onclick="horn(400)">📯 بوري عادي</button>
+<button onclick="horn(800)">🚨 منبه</button>
+<button onclick="horn(1200)">🔑 صوت مفتاح</button>
+<button onclick="horn(200)">🚪 صوت باب</button>
+</div>
+
+<button style="background:#6a4c93" onclick="enableShake()">📳 هز التلفون، عربية الحظ</button>
+<h3 id="shakeResult"></h3>
+
+<button style="background:#111" id="fingerBtn">👆 حط صباعك هنا 3 ثواني</button>
+<h3 id="fingerResult"></h3>
+
+<button style="background:#f4a261" onclick="weatherNow()">🌡️ حرارة الدلالة هسي</button>
+<h3 id="weatherResult"></h3>
+
+<button style="background:#457b9d" onclick="startCompass()">🧭 بوصلة الدلالة</button>
+<div id="compassArrow" style="font-size:70px">⬆️</div>
+<h3 id="compassResult"></h3>
+
+<button style="background:#d4af37;color:#000" onclick="showS('auction')">🏁 مزاد العربية</button>
+<div id="auction" class="b">
+<h2>🚙 توسان 2018</h2>
+<h1 id="bidPrice">35,000,000</h1>
+<p>الوقت الباقي: <b id="bidTime">60</b> ثانية</p>
+<button onclick="bid()">💰 زايد مليون</button>
+<button class="orange" onclick="startAuction()">ابدأ المزاد</button>
+<h3 id="bidResult"></h3>
+</div>
+
+<button style="background:#2
+</body>
+
+</script><button style="background:#2a9d8f" onclick="showS('colorCar')">🎨 لون عربيتك</button>
+<div id="colorCar" class="b">
+<div id="bigCar" style="font-size:110px">🚗</div>
+<input type="range" min="0" max="360" value="0" oninput="bigCar.style.filter='hue-rotate('+this.value+'deg)'">
+<p>حرك الشريط وغير لونها</p>
+</div>
+
+<button style="background:#40916c" onclick="showS('robot')">🤖 اسأل الروبوت</button>
+<div id="robot" class="b">
+<input id="robotQ" placeholder="اسأل عن توسان، كورولا، فحص، سعر...">
+<button onclick="askRobot()">اسأل</button>
+<h3 id="robotResult"></h3>
+</div>
+
+<button style="background:#ff2e93" onclick="calendarToday()">📅 تقويم السماني</button>
+<h3 id="calendarResult"></h3>
+</div>
+</body><div class="surprise">
+<h1>👑 فريق الحلفايا 👑</h1>
+<h2>السماني 👑</h2>
+<h2>سليمان 🔥</h2>
+<h2>مصعب ⭐</h2>
+<p>تلاتة أصحاب، شغل واحد، قلب واحد 🤝</p>
+<p id="teamMsg" style="font-size:20px;font-weight:bold">اختار يا بطل ✨</p>
+
+<button style="background:#d62828" onclick="teamRace()">🏁 سباق التلاتة</button>
+<div style="text-align:right;font-size:22px">
+<div id="race1">🚗 السماني</div>
+<div id="race2">🚙 سليمان</div>
+<div id="race3">🏎️ مصعب</div>
+</div>
+<h3 id="raceResult"></h3>
+
+<button style="background:#6a4c93" onclick="showS('voteBox')">🗳️ صوت لأحسن واحد</button>
+<div id="voteBox" class="b">
+<button onclick="vote('samani')">👑 السماني <span id="vSamani">0</span></button>
+<button onclick="vote('suleiman')">🔥 سليمان <span id="vSuleiman">0</span></button>
+<button onclick="vote('musab')">⭐ مصعب <span id="vMusab">0</span></button>
+<h3 id="voteResult"></h3>
+</div>
+
+<button style="background:#2a9d8f" onclick="showS('commission')">💰 قسمة العمولة</button>
+<div id="commission" class="b">
+<input id="commissionAmount" type="number" placeholder="العمولة كم؟">
+<button onclick="splitCommission()">اقسم على التلاتة</button>
+<h3 id="commissionResult"></h3>
+</div>
+
+<button style="background:#f77f00" onclick="shiftToday()">📅 وردية اليوم</button>
+<h3 id="shiftResult"></h3>
+
+<button style="background:#457b9d" onclick="whoCustomer()">🎲 منو يستلم الزبون الجاي؟</button>
+<h1 id="customerResult"></h1>
+
+<button style="background:#111" onclick="showS('oath')">🤝 عهد الأصحاب</button>
+<div id="oath" class="b">
+<p>كل واحد يدوس اسمو</p>
+<button onclick="oathPress('السماني')">👑 السماني</button>
+<button onclick="oathPress('سليمان')">🔥 سليمان</button>
+<button onclick="oathPress('مصعب')">⭐ مصعب</button>
+<h3 id="oathResult"></h3>
+</div>
+
+<button style="background:#d4af37;color:#000" onclick="cupWeek()">🏆 كأس الأسبوع</button>
+<h1 id="cupResult"></h1>
+
+<button style="background:#ff2e93" onclick="showS('phrases')">💬 كلام الأصحاب</button>
+<div id="phrases" class="b">
+<button onclick="sayPhrase('السماني يقول، العربية دي نضيفة، تعال عاينها بنفسك')">👑 كلام السماني</button>
+<button onclick="sayPhrase('سليمان يقول، السعر دا ما بتلقاهو في الدلالة كلها')">🔥 كلام سليمان</button>
+<button onclick="sayPhrase('مصعب يقول، الفحص علينا، وانت مرتاح')">⭐ كلام مصعب</button>
+</div>
+</div>
+
+<script>
+let team=['السماني 👑','سليمان 🔥','مصعب ⭐'];
+
+function teamRace(){
+raceResult.innerText='🏁 جاهزين... انطلقوا';
+let pos=[0,0,0];
+let cars=[race1,race2,race3];
+let names=['🚗 السماني','🚙 سليمان','🏎️ مصعب'];
+let timer=setInterval(()=>{
+for(let i=0;i<3;i++){
+pos[i]+=Math.random()*12;
+cars[i].innerText=' '.repeat(Math.floor(pos[i]/3))+names[i];
+if(pos[i]>=100){
+clearInterval(timer);
+raceResult.innerText='🏆 الفائز هو '+team[i]+'، باع أول بيعة';
+if(navigator.vibrate)navigator.vibrate(200);
+}
+}
+},200);
+}
+
+function vote(who){
+let votes=JSON.parse(localStorage.getItem('teamVotes')||'{"samani":0,"suleiman":0,"musab":0}');
+votes[who]++;
+localStorage.setItem('teamVotes',JSON.stringify(votes));
+vSamani.innerText=votes.samani;
+vSuleiman.innerText=votes.suleiman;
+vMusab.innerText=votes.musab;
+voteResult.innerText='✅ صوتك وصل، شكرا ليك';
+}
+
+function splitCommission(){
+let amount=Number(commissionAmount.value);
+let each=Math.round(amount/3);
+commissionResult.innerHTML=
+'👑 السماني: '+each.toLocaleString()+'<br>'+
+'🔥 سليمان: '+each.toLocaleString()+'<br>'+
+'⭐ مصعب: '+each.toLocaleString()+'<br>'+
+'بالعدل، ما في زعل 🤝';
+}
+
+function shiftToday(){
+let day=new Date().getDate();
+shiftResult.innerHTML=
+'📅 اليوم شغال: '+team[day%3]+'<br>'+
+'بكرة شغال: '+team[(day+1)%3];
+}
+
+function whoCustomer(){
+customerResult.innerText='🎲 بتلف...';
+let count=0;
+let timer=setInterval(()=>{
+customerResult.innerText=team[Math.floor(Math.random()*3)];
+count++;
+if(count>12){
+clearInterval(timer);
+customerResult.innerText='🎉 الزبون الجاي من نصيب '+team[Math.floor(Math.random()*3)];
+}
+},150);
+}
+
+let oathNames=[];
+function oathPress(name){
+if(!oathNames.includes(name))oathNames.push(name);
+oathResult.innerText='داس: '+oathNames.join('، ');
+if(oathNames.length==3){
+oathResult.innerHTML='🤝 تم العهد<br>السماني وسليمان ومصعب، أصحاب في الشغل وفي الحياة، الله يديم المحبة 💖';
+if(navigator.vibrate)navigator.vibrate([100,50,200]);
+}
+}
+
+function cupWeek(){
+let week=Math.floor(new Date().getDate()/7);
+cupResult.innerText='🏆 كأس الأسبوع دا لي '+team[week%3];
+}
+
+function sayPhrase(text){
+teamMsg.innerText=text;
+let u=new SpeechSynthesisUtterance(text);
+u.lang='ar-SA';
+speechSynthesis.speak(u);
+}
+</script><div id="installSurprise" style="display:none;position:fixed;inset:0;background:linear-gradient(#d4af37,#111);color:#fff;z-index:9999;text-align:center;padding:30px;overflow:hidden">
+<div id="confettiBox" style="font-size:35px"></div>
+<h1 style="font-size:45px">🎉 مفاجأة 🎉</h1>
+<h1>يا السماني 👑</h1>
+<h2>ثبتّ البرنامج؟<br>كدا بقيت رسمي صاحب دلالة الحلفايا 🚗</h2>
+<p style="font-size:22px;line-height:1.8">
+البرنامج دا اتعمل ليك بحب<br>
+عشان شغلك يكبر، وبيعاتك تزيد<br>
+وانت وسليمان ومصعب تنجحوا سوا 🤝
+</p>
+<h1 style="background:#fff;color:#111;border-radius:20px;padding:15px">
+من صاحبك<br>عبدالقادر عمر 💖
+</h1>
+<button onclick="closeInstallSurprise()" style="background:#e63946;color:#fff;font-size:22px">
+افتح برنامجي 🚀
+</button>
+</div>
+
+<button id="installBtn" style="display:none;background:#111" onclick="installApp()">
+📱 ثبت برنامج السماني في تلفونك
+</button>
+
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{
+e.preventDefault();
+deferredPrompt=e;
+installBtn.style.display='block';
+});
+
+async function installApp(){
+if(deferredPrompt){
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt=null;
+installBtn.style.display='none';
+}else{
+alert('دوس التلاتة نقاط فوق في كروم، واختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية');
+}
+}
+
+function isInstalled(){
+return window.matchMedia('(display-mode: standalone)').matches ||
+window.navigator.standalone===true;
+}
+
+function showInstallSurprise(){
+installSurprise.style.display='block';
+let emojis=['🎉','⭐','🚗','👑','💖','🎁'];
+let rain=setInterval(()=>{
+confettiBox.innerText+=emojis[Math.floor(Math.random()*emojis.length)];
+if(confettiBox.innerText.length>80)clearInterval(rain);
+},100);
+if(navigator.vibrate)navigator.vibrate([200,100,200]);
+let u=new SpeechSynthesisUtterance('مفاجأة يا السماني، من صاحبك عبدالقادر عمر');
+u.lang='ar-SA';
+speechSynthesis.speak(u);
+}
+
+function closeInstallSurprise(){
+installSurprise.style.display='none';
+localStorage.setItem('samaniSurpriseSeen','yes');
+}
+
+window.addEventListener('load',()=>{
+let test=location.search.includes('surprise=1');
+if(test || (isInstalled() && !localStorage.getItem('samaniSurpriseSeen'))){
+setTimeout(showInstallSurprise,800);
+}
+});
+</script><div id="dailyPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9998;text-align:center;padding:25px">
+<div style="background:#fff;border-radius:25px;padding:25px;margin-top:80px">
+<h1>☀️ صباح الخير يا السماني</h1>
+<p id="dailyDate" style="color:#666"></p>
+<h2 id="dailyText" style="line-height:1.8"></h2>
+<p>من صاحبك عبدالقادر عمر 💖</p>
+<button onclick="dailyPopup.style.display='none'" style="background:#d4af37;color:#000;font-size:20px">
+يوم بيعة سمحة بإذن الله 🚗
+</button>
+</div>
+</div>
+
+<script>
+let dailyWords=[
+'اليوم يومك يا السماني، في بيعة سمحة جاياك بإذن الله 🚗',
+'ضحكتك اليوم حتقفل بيعة، خليك مبتسم 👑',
+'سليمان ومصعب وانت، فريق ما بتغلب 🤝',
+'عربية نضيفة جاياك في الطريق، خلي عينك صاحية 🔑',
+'الرزق بحب الزول البصحى بدري، وانت صاحي ☀️',
+'اليوم في زبون حيدق ليك في 0912834885، جهز كلامك 📞',
+'ما تستعجل البيعة، العربية السمحة بتبيع نفسها ⭐',
+'انت أحسن زول في دلالة الحلفايا، وما في كلام تاني 🏆',
+'اليوم اشرب قهوتك برواقة، البيعة جاية برواقة ☕',
+'خليك صادق مع الزبون، الصدق بجيب عشرة زبائن 💖',
+'بكرة أحلى من الليلة، والليلة أصلاً سمحة 🌙',
+'مفتاح الحظ اليوم في جيبك يا سماني 🔑',
+'لو تعبت اليوم، اتذكر عبدالقادر فخور بيك 💪',
+'عربية واحدة سمحة أحسن من عشرة تعبانة 🚙',
+'اليوم اسمع الزبون كويس، حتعرف هو داير شنو 🎧',
+'دلالة الحلفايا منورة بيك وبسليمان وبمصعب ✨',
+'ما تقارن نفسك بي زول، انت عندك طريقك 👑',
+'البيعة البتتأخر، مرات بتكون أكبر بيعة 💰',
+'اليوم صور عربية جديدة ونزلها في البرنامج 📸',
+'ربنا يفتح ليك باب رزق ما كنت متوقعو 🤲',
+'خلي تلفونك مشحون، الزبون المهم بدق فجأة 📱',
+'انت ما بتبيع عربات بس، انت بتبيع ثقة 🤝',
+'اليوم قول الحمد لله، وحتشوف الخير بيزيد 🌿',
+'سوق العربات بحب الصبور، وانت صبور 🏁',
+'في زول اليوم حيقول ليك، السماني دا زول مضمون ⭐',
+'ابتسم، يمكن بيعتك اليوم تكون من ابتسامة 😄',
+'ما تنسى تفحص العربية قبل ما تمدحها 🔌',
+'الله يديمك لي سليمان ومصعب، ويديمهم ليك 💖',
+'اليوم خطوة صغيرة، بكرة معرض كبير بإذن الله 🏢',
+'عبدالقادر عمر بقول ليك، أنا معاك في كل خطوة 👑'
+];
+
+function showDaily(){
+let today=new Date();
+let key=today.getFullYear()+'-'+today.getMonth()+'-'+today.getDate();
+let test=location.search.includes('daily=1');
+if(!test && localStorage.getItem('dailySeen')===key)return;
+localStorage.setItem('dailySeen',key);
+let start=new Date(today.getFullYear(),0,0);
+let dayNumber=Math.floor((today-start)/86400000);
+dailyText.innerText=dailyWords[dayNumber%dailyWords.length];
+dailyDate.innerText=today.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+setTimeout(()=>dailyPopup.style.display='block',1000);
+}
+
+window.addEventListener('load',showDaily);
+</script><footer style="background:#111;color:#fff;text-align:center;padding:25px;margin-top:30px;border-top:5px solid #d4af37">
+<h2 style="color:#d4af37">👑 السماني عمر 👑</h2>
+<p style="font-size:18px;line-height:1.8">
+برنامج السماني لبيع وشراء العربات<br>
+دلالة الحلفايا 🚗<br>
+📞 0912834885
+</p>
+<p style="font-size:20px">
+🎁 إهداء إلى أخوي وصاحبي<br>
+<b style="color:#d4af37">السماني عمر</b> 💖
+</p>
+<hr style="border-color:#d4af37">
+<p>
+© جميع حقوق النشر محفوظة<br>
+<b>عبدالقادر عمر</b> 2026
+</p>
+<p style="color:#aaa;font-size:14px">
+اتعمل بحب في الحلفايا ✨
+</p>
+</footer>
+</html>
